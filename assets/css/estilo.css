@@ -1,0 +1,1312 @@
+/* Variables CSS para una gestión de colores y espaciados más fácil */
+:root {
+    --primary-color: #0d47a1; /* Azul principal */
+    --primary-dark: #0a3a8f;
+    --primary-light: #2196F3;
+    --secondary-color: #2c5364; /* Azul verdoso, de tu gradiente */
+    --accent-color: #ff9800; /* Naranja para detalles */
+    --text-color: #333;
+    --text-light: #666;
+    --background-light: #f4f7f6;
+    --background-card: #ffffff;
+    --border-color: #eee;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --shadow-heavy: rgba(0, 0, 0, 0.3);
+    --border-radius: 8px;
+    --transition-speed: 0.3s;
+}
+
+/* Asegura que html y body ocupen toda la altura disponible y resetea estilos básicos */
+html {
+    height: 100%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Usando Inter para un look moderno */
+    background: linear-gradient(to right, #0f2027, var(--secondary-color), var(--primary-color));
+    height: 100vh;
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Suavizado de fuentes */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Estilos específicos para el body de la página de login (index.php) */
+body.login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364); /* Mantiene el gradiente original del login */
+}
+
+.login-container {
+    background: var(--background-card);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px var(--shadow-heavy);
+    width: 100%;
+    max-width: 380px; /* Un poco más ancho */
+    text-align: center;
+    animation: fadeIn 0.8s ease-out; /* Animación de entrada */
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+.login-container form input[type="email"],
+.login-container form input[type="password"] {
+    width: 100%;
+    padding: 14px; /* Más padding */
+    margin-bottom: 20px; /* Más espacio */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1.05em;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.login-container form input[type="email"]:focus,
+.login-container form input[type="password"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.2); /* Sombra de foco más suave */
+    outline: none;
+}
+
+.login-container form input[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1.2em; /* Texto más grande */
+    font-weight: 600;
+    transition: background-color var(--transition-speed), transform 0.2s ease;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-container form input[type="submit"]:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px); /* Efecto 3D sutil */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.login-container .footer {
+    margin-top: 25px;
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+/* --- Mensajes de feedback (para PHP, ej: div class="message success") --- */
+.message {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideInFromTop 0.5s ease-out;
+}
+
+.message.success {
+    background-color: #e6ffe6; /* Verde claro */
+    color: #28a745; /* Verde oscuro */
+    border: 1px solid #a2f0a2;
+}
+
+.message.error {
+    background-color: #ffe6e6; /* Rojo claro */
+    color: #dc3545; /* Rojo oscuro */
+    border: 1px solid #f0a2a2;
+}
+
+.message.info {
+    background-color: #e0f2f7; /* Azul claro */
+    color: #0277bd; /* Azul oscuro */
+    border: 1px solid #81d4fa;
+}
+
+/* --- Estilos para mensajes de estado dinámicos (para JS, ej: div id="namesFileStatus") --- */
+.status-message {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-top: 10px; /* Ya viene con margin-top en el HTML */
+    font-weight: bold;
+    font-size: 0.95em;
+    text-align: center;
+    display: block; /* Asegurarse de que ocupe su propia línea */
+    animation: fadeIn 0.5s ease-out; /* Animación de entrada */
+}
+
+.status-message.success {
+    background-color: #e6ffe6; /* Verde claro */
+    color: #28a745; /* Verde oscuro */
+    border: 1px solid #a2f0a2;
+}
+
+.status-message.error {
+    background-color: #ffe6e6; /* Rojo claro */
+    color: #dc3545; /* Rojo oscuro */
+    border: 1px solid #f0a2a2;
+}
+
+.status-message.info {
+    background-color: #e0f2f7; /* Azul claro */
+    color: #0277bd; /* Azul oscuro */
+    border: 1px solid #81d4fa;
+}
+
+
+/* --- Estilos generales para el layout del dashboard --- */
+.layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative; /* Importante para el posicionamiento absoluto del botón */
+    background-color: var(--background-light); /* Fondo suave para el contenido principal */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px; /* Ancho slightly larger */
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+    transition: width var(--transition-speed) ease-in-out, padding var(--transition-speed) ease-in-out, transform var(--transition-speed) ease-in-out;
+    overflow-x: hidden;
+    z-index: 10;
+}
+
+.user-info {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: opacity var(--transition-speed) ease-in-out;
+}
+
+.user-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.5em;
+    color: #e0f2f7;
+    font-weight: 600;
+}
+
+.user-info .rol {
+    font-size: 0.95em;
+    color: #a7d9f2;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 8px; /* Menos espacio entre ítems para más fluidez */
+    white-space: nowrap;
+}
+
+.sidebar nav ul li a {
+    display: flex; /* Usar flexbox para alinear íconos y texto */
+    align-items: center;
+    padding: 12px 15px; /* Más padding */
+    color: white;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-speed) ease, transform 0.2s ease, padding var(--transition-speed) ease;
+    font-weight: 500;
+}
+
+.sidebar nav ul li a svg { /* Estilos para íconos SVG si los hay */
+    margin-right: 10px;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Efecto hover más pronunciado */
+    transform: translateX(5px); /* Desplazamiento sutil */
+}
+
+/* Contenido principal */
+.main-content {
+    flex-grow: 1;
+    padding: 30px; /* Más padding para el contenido */
+    background-color: var(--background-light);
+    overflow-y: auto;
+    transition: margin-left var(--transition-speed) ease;
+    border-radius: var(--border-radius); /* Bordes redondeados para el contenido */
+    margin: 20px; /* Margen para que el contenido no pegue a los bordes */
+    box-shadow: 0 4px 15px var(--shadow-medium); /* Sombra para elevarlo */
+}
+
+.dashboard-content-wrapper {
+    display: flex;
+    gap: 30px; /* Más espacio entre los paneles */
+    flex-wrap: wrap;
+    align-items: flex-start; /* Alinea los elementos al inicio */
+}
+
+.role-specific-content {
+    flex: 3;
+    min-width: 320px; /* Mínimo para móviles */
+}
+
+/* Calendario */
+.calendar-panel {
+    flex: 1;
+    min-width: 300px; /* Un poco más de espacio para el calendario */
+    background-color: var(--background-card);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-medium);
+    padding: 25px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.calendar-panel h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.calendar-nav span {
+    cursor: pointer;
+    font-size: 1.3em;
+    padding: 8px 12px;
+    border-radius: 50%; /* Botones redondos */
+    transition: background-color var(--transition-speed), transform 0.2s ease;
+    color: var(--primary-color);
+}
+
+.calendar-nav span:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.current-month {
+    font-size: 1.4em;
+    color: var(--primary-dark);
+}
+
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Para los bordes redondeados */
+}
+
+.calendar-table th, .calendar-table td {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    vertical-align: top; /* Alineación superior para el contenido del día */
+}
+
+.calendar-table th {
+    background-color: #e0e7ee; /* Un tono más suave */
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.calendar-table td {
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+    min-width: 40px; /* Tamaño mínimo más generoso */
+    height: 60px; /* Altura mínima para cada día */
+    position: relative;
+}
+
+.calendar-table td:hover:not(.empty):not(.selected-day) {
+    background-color: #f0f7fd; /* Azul más claro */
+}
+
+.calendar-table td.empty {
+    background-color: #fcfcfc;
+    cursor: default;
+}
+
+.calendar-table td.current-day {
+    background-color: #d1e7dd; /* Un color suave para el día actual */
+    font-weight: bold;
+    border-color: #28a745;
+    box-shadow: inset 0 0 0 2px #28a745; /* Anillo alrededor del día actual */
+}
+
+.calendar-table td.has-events {
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.calendar-table td.has-events .event-dot {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 8px; /* Punto un poco más grande */
+    height: 8px;
+    background-color: var(--accent-color); /* Naranja para indicar eventos */
+    border-radius: 50%;
+    animation: pulse 1.5s infinite ease-in-out; /* Animación de pulsación */
+}
+
+.calendar-table td.selected-day {
+    background-color: var(--primary-light); /* Color para el día seleccionado en el calendario */
+    color: white;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-footer {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.calendar-footer h4 {
+    margin-top: 0;
+    color: var(--text-color);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.calendar-footer .activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px; /* Altura máxima para la lista de actividades */
+    overflow-y: auto; /* Scroll si hay muchas actividades */
+    padding-right: 5px; /* Espacio para la barra de scroll */
+}
+
+.calendar-footer .activity-list li {
+    background-color: #e0f2f7;
+    border: 1px solid #b3e5fc;
+    border-radius: var(--border-radius);
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-footer .activity-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.calendar-footer .activity-list li strong {
+    color: var(--primary-color);
+}
+
+/* Dashboard Cards (admin_content.php, padre_content.php) */
+.admin-dashboard-cards, .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adaptable y más grande */
+    gap: 25px; /* Más espacio */
+    margin-top: 30px;
+}
+
+.dashboard-card {
+    background-color: var(--background-card);
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px var(--shadow-medium);
+    padding: 30px; /* Más padding */
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color var(--transition-speed);
+    display: flex; /* Para centrar el contenido verticalmente */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px); /* Efecto de elevación más notorio */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    background-color: #f0f7fd; /* Ligero cambio de fondo */
+}
+
+.dashboard-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 15px; /* Más espacio */
+    font-size: 1.6em;
+    font-weight: 700;
+}
+
+.dashboard-card p {
+    font-size: 1em;
+    color: var(--text-light);
+}
+
+/* --- Secciones de bienvenida y anuncios --- */
+.welcome-section {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb); /* Gradiente más moderno */
+    padding: 40px; /* Más padding */
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    text-align: center;
+    border: 1px solid #90caf9;
+    color: #1a237e;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: slideInFromTop 0.6s ease-out;
+}
+
+.welcome-section h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 2.8em; /* Más grande */
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.welcome-section p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #444;
+}
+
+.anuncios-panel {
+    background-color: var(--background-card);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-medium);
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.anuncios-panel h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    font-size: 1.6em;
+    font-weight: 600;
+}
+
+.anuncio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Más espacio entre anuncios */
+}
+
+.anuncio-item {
+    background-color: #fcfcfc;
+    border: 1px solid #e5e5e5;
+    border-left: 5px solid var(--primary-light); /* Borde de color para destacar */
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.anuncio-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.anuncio-item h5 {
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.anuncio-item .anuncio-date {
+    font-size: 0.85em;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.anuncio-item p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin-bottom: 0;
+}
+
+/* --- Formularios --- */
+.form-container {
+    background-color: var(--background-card);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px var(--shadow-medium);
+    max-width: 650px; /* Un poco más grande para formularios */
+    margin: 30px auto;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.form-container h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 2em;
+    text-align: center;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="date"],
+.form-container input[type="time"],
+.form-container input[type="number"],
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px; /* Espacio consistente */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.form-container input[type="text"]:focus,
+.form-container input[type="email"]:focus,
+.form-container input[type="password"]:focus,
+.form-container input[type="date"]:focus,
+.form-container input[type="time"]:focus,
+.form-container input[type="number"]:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.2);
+    outline: none;
+}
+
+.form-buttons {
+    margin-top: 25px;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px; /* Espacio entre botones */
+}
+
+/* --- Botones --- */
+.button {
+    padding: 12px 25px; /* Más padding */
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; /* Usar flex para centrar contenido si hay íconos */
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-speed) ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.button-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.button-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.button-edit {
+    background-color: var(--primary-light); /* Azul más claro para editar */
+    color: white;
+}
+
+.button-edit:hover {
+    background-color: #0b7dda;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.button-delete {
+    background-color: #f44336; /* Rojo para eliminar */
+    color: white;
+}
+
+.button-delete:hover {
+    background-color: #da190b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.button-small {
+    padding: 8px 15px; /* Pequeños cambios para botones pequeños */
+    font-size: 0.85em;
+    border-radius: 6px;
+    box-shadow: none; /* Sin sombra para botones pequeños por defecto */
+}
+
+.button-small:hover {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Nueva clase para hacer que los formularios se muestren en línea */
+.form-inline-display {
+    display:inline;
+}
+
+
+/* --- Tablas de datos --- */
+.data-table {
+    width: 100%;
+    border-collapse: separate; /* Permite border-radius en la tabla */
+    border-spacing: 0; /* Elimina espacio entre celdas */
+    margin-top: 25px;
+    background-color: var(--background-card);
+    box-shadow: 0 5px 15px var(--shadow-medium);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Asegura que los bordes redondeados se apliquen */
+}
+
+.data-table thead th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px; /* Más padding */
+    text-align: left;
+    border-bottom: 1px solid var(--primary-dark);
+    font-weight: 600;
+    text-transform: uppercase; /* Mayúsculas para encabezados */
+    font-size: 0.9em;
+}
+
+.data-table tbody td {
+    padding: 12px 20px; /* Más padding */
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #f9fbfd; /* Color de raya más claro */
+}
+
+.data-table tbody tr:hover {
+    background-color: #eef7ff;
+    transform: scale(1.005); /* Efecto sutil al pasar el mouse */
+    transition: background-color var(--transition-speed), transform 0.1s ease-out;
+}
+
+/* Primeras y últimas celdas para bordes redondeados en la tabla */
+.data-table thead tr:first-child th:first-child {
+    border-top-left-radius: var(--border-radius);
+}
+.data-table thead tr:first-child th:last-child {
+    border-top-right-radius: var(--border-radius);
+}
+.data-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--border-radius);
+}
+.data-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--border-radius);
+}
+
+/* Estilos para notificaciones */
+.clickable-message {
+    cursor: pointer;
+    text-decoration: underline;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+.clickable-message:hover {
+    color: var(--primary-dark);
+}
+
+.unread-notification {
+    font-weight: bold;
+    background-color: #e6f7ff;
+    border-left: 5px solid var(--primary-light);
+    animation: fadeIn 0.5s ease-out; /* Animación para resaltar nuevas */
+}
+
+.read-notification {
+    color: var(--text-light);
+    background-color: #f9f9f9;
+    border-left: 5px solid var(--border-color);
+}
+
+.read-notification .clickable-message {
+    text-decoration: none;
+    color: var(--text-light);
+}
+
+/* Estilos para cards específicas de hijos (padre/asistencia.php, padre/calificaciones.php) */
+.asistencia-hijos-sections, .calificaciones-hijos-sections, .agenda-hijos-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.asistencia-hijo-card, .calificaciones-hijo-card, .agenda-hijo-card {
+    background-color: var(--background-card);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px var(--shadow-medium);
+    padding: 25px;
+    animation: fadeIn 0.7s ease-out;
+}
+
+.asistencia-hijo-card h3, .calificaciones-hijo-card h3, .agenda-hijo-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.asistencia-curso-card {
+    background-color: #f8fbfd; /* Fondo muy suave */
+    border: 1px solid #e0e7ee;
+    border-radius: var(--border-radius);
+    padding: 20px; /* Más padding */
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.asistencia-curso-card h4 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    border-bottom: 1px dashed #c0c0c0; /* Borde punteado */
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.asistencia-curso-card .data-table th,
+.asistencia-curso-card .data-table td {
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+.asistencia-curso-card .data-table thead th {
+    background-color: #e6eff7; /* Un fondo gris azulado claro para encabezados */
+    color: var(--text-color);
+}
+
+/* Estilos del footer */
+.main-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9em;
+    /* Ajustado: quitar position y margin-top si está dentro del flex de layout
+       Si el footer es parte del body general, dejarlo así como un footer global.
+       Si se refiere al footer del main-content, debe estar dentro de main-content.
+       Asumo que es el footer global, pero el layout flex podría afectarlo.
+       Dejemos como estaba y si el usuario se refiere al footer *dentro* del contenido principal, lo ajustamos.
+    */
+    position: relative; 
+    margin-top: auto; 
+}
+
+/* Sidebar Toggle Button */
+.sidebar-toggle-btn {
+    position: absolute; /* Cambiado a absoluto */
+    top: 20px; /* Mantener la misma distancia desde arriba del contenedor .layout */
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px; /* Un poco más grande */
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5em;
+    z-index: 1001;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Transición para el movimiento */
+    transition: left var(--transition-speed) ease-in-out, transform 0.3s ease;
+}
+
+/* Posición por defecto del botón (sidebar expandida) */
+.sidebar-toggle-btn {
+    left: 295px; /* Ancho del sidebar (280px) + margen (15px) */
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+/* Estado colapsado para la barra lateral en escritorio */
+.layout.sidebar-collapsed .sidebar {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Ajuste del contenido principal cuando la barra lateral está colapsada en escritorio */
+.layout.sidebar-collapsed .main-content {
+    margin-left: 20px; /* Mantener el margen general del main-content */
+}
+
+/* Mueve el botón cuando la barra lateral está colapsada en escritorio */
+.layout.sidebar-collapsed .sidebar-toggle-btn {
+    left: 20px; /* Mueve el botón a la izquierda, al inicio del main-content */
+    transform: rotate(180deg); /* Rota el icono para indicar dirección opuesta */
+}
+
+/* Oculta la información de usuario y la navegación cuando la barra lateral está colapsada */
+.layout.sidebar-collapsed .sidebar .user-info,
+.layout.sidebar-collapsed .sidebar nav {
+    opacity: 0;
+    transition: opacity 0.1s ease; /* Transición más rápida para que desaparezca pronto */
+}
+
+.sidebar .user-info,
+.sidebar nav {
+    opacity: 1;
+    transition: opacity var(--transition-speed) ease 0.1s; /* Retraso para que aparezca después del movimiento */
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromTop {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    50% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0.7; }
+}
+
+/* Estilos responsivos para pantallas pequeñas (móvil) */
+@media (max-width: 768px) {
+    /* El sidebar en móvil siempre debe ser "colapsado" por defecto (es decir, fuera de la vista) */
+    .sidebar {
+        position: fixed; /* Mantiene fixed para el comportamiento de menú hamburguesa */
+        height: 100%;
+        top: 0;
+        left: 0;
+        width: 250px; /* Ancho más pequeño en móvil */
+        transform: translateX(-100%); /* Siempre inicia fuera de pantalla */
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+        padding: 20px;
+    }
+
+    /* Cuando el layout tiene sidebar-collapsed, significa que en móvil se ha expandido */
+    .layout.sidebar-collapsed .sidebar {
+        transform: translateX(0); /* Entra en vista */
+        /* En móvil, no queremos que el width sea 0 cuando está "colapsado" (fuera de vista) */
+        /* Las propiedades de width y padding son manejadas por el translateX */
+        width: 250px; /* Vuelve a su ancho normal en móvil cuando está "abierto" */
+        padding: 20px;
+    }
+    
+    .main-content {
+        margin: 15px; /* Margen general más pequeño en móvil */
+        padding: 20px;
+        width: calc(100% - 30px); /* Ajusta el ancho para el margen */
+    }
+
+    /* El botón en móvil */
+    .sidebar-toggle-btn {
+        position: fixed; /* Sigue fijo en móvil para ser accesible */
+        left: 15px; /* Fijo en la izquierda */
+        top: 15px;
+        z-index: 1002;
+        /* En móvil, el icono debe rotar al *abrir* el menú */
+        transform: rotate(0deg); /* Por defecto, no rotado */
+    }
+
+    /* Mueve el botón cuando la barra lateral está "colapsada" (abierta) en móvil */
+    .layout.sidebar-collapsed .sidebar-toggle-btn {
+        left: 265px; /* Mueve el botón a la derecha, al lado del sidebar abierto */
+        transform: rotate(180deg); /* Rota el icono para indicar que se puede cerrar */
+    }
+
+    /* En móvil, el user-info y nav siempre deben estar ocultos si el sidebar está fuera de vista */
+    .layout:not(.sidebar-collapsed) .sidebar .user-info,
+    .layout:not(.sidebar-collapsed) .sidebar nav {
+        opacity: 0;
+        transition: opacity 0.1s ease;
+    }
+
+    /* Y visibles cuando el sidebar está abierto */
+    .layout.sidebar-collapsed .sidebar .user-info,
+    .layout.sidebar-collapsed .sidebar nav {
+        opacity: 1;
+        transition: opacity var(--transition-speed) ease 0.1s;
+    }
+
+    .login-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .dashboard-content-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .role-specific-content, .calendar-panel {
+        min-width: unset; /* Elimina el min-width para adaptarse mejor */
+        width: 100%;
+        padding: 20px;
+    }
+
+    .admin-dashboard-cards, .dashboard-cards {
+        grid-template-columns: 1fr; /* Una columna en móvil */
+        gap: 15px;
+    }
+
+    .data-table thead th, .data-table tbody td {
+        padding: 10px 15px; /* Ajuste de padding para tablas en móvil */
+    }
+
+    .form-container {
+        padding: 20px;
+        margin: 15px auto;
+    }
+}
+
+/* Estilos para pantallas muy pequeñas (ej. iPhone SE) */
+@media (max-width: 480px) {
+    .sidebar {
+        width: 100%; /* Sidebar ocupa todo el ancho */
+    }
+
+    .layout.sidebar-collapsed .sidebar-toggle-btn {
+        left: calc(100% - 60px); /* Ajusta la posición del botón a la derecha si la sidebar ocupa todo el ancho */
+    }
+
+    .sidebar-toggle-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.3em;
+    }
+
+    .login-container h2 {
+        font-size: 1.8em;
+    }
+}
+
+/* Estilos específicos para las miniaturas de rostros */
+.face-thumbnails-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+    max-height: 400px; /* Limita la altura */
+    overflow-y: auto; /* Añade scroll si hay muchas imágenes */
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+.face-thumbnail {
+    width: 80px; /* Tamaño de miniatura */
+    height: 80px;
+    object-fit: cover; /* Recorta la imagen para que encaje */
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.face-thumbnail:hover {
+    transform: scale(1.1); /* Efecto de zoom al pasar el ratón */
+}
+
+/* === Asistencia con Reconocimiento Facial (realtime_attendance.php) === */
+
+/* Sección de cámara */
+.camera-feed-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #f9f9f9;
+}
+
+.video-preview {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    background-color: #000;
+    margin-bottom: 15px;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.camera-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra los elementos hijos horizontalmente */
+    background-color: var(--background-card);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    margin-bottom: 20px;
+    /* Para que la sección de la cámara se centre dentro del main-content */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 680px; /* Un poco más grande que el video para padding */
+}
+
+.camera-section video {
+    width: 640px; /* Ancho fijo para mantener la proporción y el cuadro */
+    height: 480px; /* Alto fijo para mantener la proporción y el cuadro */
+    background-color: #000; /* Fondo negro para el video cuando no hay stream */
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    display: block; /* Asegura que ocupe su propio espacio como bloque */
+}
+
+.status-message {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #555;
+    /* Los estilos para success/error/info se añadirán aquí si no están */
+}
+
+.recognition-result {
+    margin-top: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 5px;
+    background-color: #e0e0e0;
+    width: 100%;
+    max-width: 640px;
+    text-align: center;
+}
+
+.recognition-result.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.recognition-result.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Tabla de alumnos reconocidos */
+#recognizedStudentsTable {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#recognizedStudentsTable thead th {
+    background-color: #3498db;
+    color: white;
+}
+
+#recognizedStudentsTable tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.status-presente {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Select de curso */
+.full-width-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.small-text {
+    font-size: 0.85em;
+    color: #777;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+/* ================================================= */
+/* ESTILOS ESPECÍFICOS PARA INFORMACION.PHP MEJORADO */
+/* ================================================= */
+
+/* Estilos de la tarjeta principal (Imagen y Datos) */
+.info-card-principal {
+    margin-bottom: 30px;
+}
+
+/* Columna de Imagen */
+.info-col-img img {
+    max-height: 150px; /* <--- NUEVA ALTURA MÁS PEQUEÑA */
+    width: 100%;
+    /* El contenedor 'col-md-6' limita el ancho, pero max-width asegura que la imagen en sí sea más pequeña */
+    max-width: 250px; /* Limita el ancho físico de la imagen */
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    margin: 0 auto 10px auto; /* Centra la imagen dentro de su columna */
+}
+.info-col-img h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.info-col-img .lema {
+    font-style: italic;
+    color: var(--accent-color);
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    background-color: var(--background-light);
+}
+
+/* Columna de Datos de Contacto */
+.info-col-datos {
+    padding-left: 20px;
+    border-left: 1px solid var(--border-color); /* Separador vertical */
+}
+
+/* Bloques de Datos (Misión, Contacto) */
+.data-block {
+    margin-bottom: 20px;
+}
+
+.data-block .data-title {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color); /* Línea de acento */
+    display: inline-block; /* Ajusta la línea al tamaño del texto */
+    padding-bottom: 5px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-list li {
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.contact-list li i {
+    color: var(--primary-color);
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+/* Estilos del Mapa */
+.info-col-map iframe {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.address-text {
+    font-size: 0.95em;
+    color: var(--text-light);
+    margin-top: 10px;
+}
+
+
+/* Botón de Reclamaciones DESTACADO */
+.card-danger-highlight {
+    background-color: #fcebeb; /* Fondo muy claro y seguro */
+    border: 1px solid #dc3545; /* Borde rojo */
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2); /* Sombra suave roja */
+    text-align: center;
+    min-height: 100%; /* Para que ocupe la misma altura que la tarjeta del mapa */
+}
+
+.card-danger-highlight .card-header {
+    background-color: #dc3545;
+    color: white;
+    border-bottom: none;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.btn-danger-full {
+    /* Botón más grande y llamativo */
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s, transform 0.2s;
+    width: 100%; /* Ocupa todo el ancho disponible */
+    margin-top: 15px;
+}
+
+.btn-danger-full:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-2px); /* Pequeño efecto 3D */
+}
