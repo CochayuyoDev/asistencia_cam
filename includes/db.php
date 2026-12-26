@@ -1,10 +1,10 @@
 <?php
 // Configuración de la base de datos
-$servername = "localhost";
-$username = "root";
-$password = "02052006";
-$dbname = "sis_ejemplo";
-$port = 3307; 
+$servername = getenv('DB_HOST') ?: 'localhost';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
+$dbname = getenv('DB_NAME') ?: 'sistema_asistencia';
+$port = (int) (getenv('DB_PORT') ?: 3306); 
 
 // Crear conexión
 
